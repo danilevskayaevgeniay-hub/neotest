@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+
+  "ingredients": [
+    {
+      "item": "examplemod:magic_wand"
+    },
+    {
+      "item": "minecraft:wind_charge"
+    }
+  ],
+
+  "result": {
+    "id": "examplemod:wind_magic_wand",
+    "count": 1
+  },
+
+  "show_notification": true
+}
