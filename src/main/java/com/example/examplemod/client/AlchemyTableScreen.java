@@ -13,7 +13,7 @@ public class AlchemyTableScreen
 
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(
-                    ExampleMod.MOD_ID,
+                    ExampleMod.MODID,
                     "textures/gui/alchemy_table.png"
             );
 
