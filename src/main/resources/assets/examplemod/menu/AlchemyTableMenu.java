@@ -1,4 +1,4 @@
-package ru.azazel.alchemytable.menu;
+package com.example.examplemod.menu;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -10,7 +10,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import ru.azazel.alchemytable.block.entity.AlchemyTableBlockEntity;
+import com.example.examplemod.block.entity.AlchemyTableBlockEntity;
 
 
 public class AlchemyTableMenu extends AbstractContainerMenu {
@@ -112,7 +112,7 @@ public class AlchemyTableMenu extends AbstractContainerMenu {
     ) {
 
         super(
-                ModMenuTypes.ALCHEMY_TABLE_MENU,
+                ModMenuTypes.ALCHEMY_TABLE_MENU.get(),
                 containerId
         );
 
