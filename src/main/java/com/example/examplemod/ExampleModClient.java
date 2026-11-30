@@ -1,5 +1,8 @@
 package com.example.examplemod;
 
+import cpm.example.examplemod.menu.ModMenuTypes;
+import cpm.example.examplemod.client.AlchemyTableScreen;
+
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
