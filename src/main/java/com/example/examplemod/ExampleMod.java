@@ -6,6 +6,7 @@ import com.example.examplemod.item.FlameMagicWandItem;
 import com.example.examplemod.entity.FlameProjectile;
 import com.example.examplemod.block.AlchemyTableBlock;
 import com.example.examplemod.block.entity.ModBlockEntities;
+import com.example.examplemod.menu.ModMenuTypes;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -103,6 +104,7 @@ public class ExampleMod {
         ENTITY_TYPES.register(modEventBus);
         //CREATIVE_MODE_TABS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITY_TYPES.register(modEventBus);
+        ModMenuTypes.MENU_TYPES.register(modEventBus);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
