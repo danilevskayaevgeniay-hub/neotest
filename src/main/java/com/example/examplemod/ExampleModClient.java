@@ -1,4 +1,4 @@
-package com.example.examplemod.client.screen;
+package com.example.examplemod;
 
 import com.example.examplemod.menu.ModMenuTypes;
 import com.example.examplemod.client.screen.AlchemyTableScreen;
