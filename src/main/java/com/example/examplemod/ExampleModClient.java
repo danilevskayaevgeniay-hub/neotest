@@ -43,5 +43,14 @@ public class ExampleModClient {
                 ThrownItemRenderer::new
         );
       }
+    @SubscribeEvent
+    static void registerScreens(
+        RegisterMenuScreensEvent event
+    ) {
+        event.register(
+            ModMenuTypes.ALCHEMY_TABLE_MENU.get(),
+            AlchemyTableScreen::new
+    );
+}
 
 }
