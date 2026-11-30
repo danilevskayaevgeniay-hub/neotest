@@ -12,6 +12,15 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import com.example.examplemod.menu.AlchemyTableMenu;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 
 public class AlchemyTableBlock extends Block {
 
@@ -105,5 +114,30 @@ public class AlchemyTableBlock extends Block {
                 mirror.getRotation(state.getValue(FACING))
         );
     }
+    @Override
+    protected InteractionResult useWithoutItem(
+        BlockState state,
+        Level level,
+        BlockPos pos,
+        Player player,
+        BlockHitResult hit
+    ) {
+        if (!level.isClientSide()) {
+            player.openMenu(
+                new SimpleMenuProvider(
+                        (containerId, inventory, p) ->
+                                new AlchemyTableMenu(
+                                        containerId,
+                                        inventory
+                                ),
+                        Component.literal("Алхимический стол")
+                )
+        );
+    }
+
+    return InteractionResult.sidedSuccess(
+            level.isClientSide()
+    );
+}
 }
 
