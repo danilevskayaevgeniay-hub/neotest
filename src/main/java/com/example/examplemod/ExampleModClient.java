@@ -1,7 +1,7 @@
-package com.example.examplemod;
+package com.example.examplemod.client.screen;
 
 import com.example.examplemod.menu.ModMenuTypes;
-import com.example.examplemod.client.AlchemyTableScreen;
+import com.example.examplemod.client.screen.AlchemyTableScreen;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
