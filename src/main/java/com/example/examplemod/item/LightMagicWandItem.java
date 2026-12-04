@@ -8,7 +8,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import com.example.examplemod.entity.LightProjectile;
-import com.example.examplemod.Examplemod;
+import com.example.examplemod.ExampleMod;
 
 public class LightMagicWandItem extends Item {
 
