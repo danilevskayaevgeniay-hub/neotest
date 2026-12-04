@@ -40,7 +40,7 @@ public class LightMagicWandItem extends Item {
             level.addFreshEntity(projectile);
 
             if (stack.getDamageValue() + 1 >= stack.getMaxDamage()) {
-                player.setItemInHand(hand, new ItemStack(ExampleMod.MAGIC_WAND));
+                player.setItemInHand(hand, new ItemStack(ExampleMod.MAGIC_WAND.get()));
             }
             else{
                 stack.setDamageValue(stack.getDamageValue() + 1);
