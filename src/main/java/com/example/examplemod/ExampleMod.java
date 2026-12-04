@@ -4,8 +4,10 @@ import com.example.examplemod.item.SeaMagicWandItem;
 import com.example.examplemod.item.SeekingMagicWandItem;
 import com.example.examplemod.item.FlameMagicWandItem;
 import com.example.examplemod.item.WindMagicWandItem;
+import com.example.examplemod.item.LightMagicWandItem;
 import com.example.examplemod.entity.FlameProjectile;
 import com.example.examplemod.entity.WindProjectile;
+import com.example.examplemod.entity.LightProjectile;
 import com.example.examplemod.block.AlchemyTableBlock;
 import com.example.examplemod.block.entity.ModBlockEntities;
 import com.example.examplemod.menu.ModMenuTypes;
@@ -73,6 +75,14 @@ public class ExampleMod {
                     .updateInterval(10)
                     .build("wind_projectile")
     );
+    public static final DeferredHolder <EntityType<?>, EntityType<LightProjectile>> LIGHT_PROJECTILE = ENTITY_TYPES.register(
+            "light_projectile",
+            () -> EntityType.Builder.<LightProjectile>of(LightProjectile::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build("light_projectile")
+    );
 
 
     // Creates a new Block with the id "examplemod:example_block", combining the namespace and path
@@ -92,6 +102,8 @@ public class ExampleMod {
     public static final DeferredItem<FlameMagicWandItem> FLAME_MAGIC_WAND = ITEMS.registerItem("flame_magic_wand", FlameMagicWandItem::new, new Item.Properties().stacksTo(1).durability(8)
             );
     public static final DeferredItem<WindMagicWandItem> WIND_MAGIC_WAND = ITEMS.registerItem("wind_magic_wand", WindMagicWandItem::new, new Item.Properties().stacksTo(1).durability(8)
+            );
+    public static final DeferredItem<LightMagicWandItem> LIGHT_MAGIC_WAND = ITEMS.registerItem("light_magic_wand", LightMagicWandItem::new, new Item.Properties().stacksTo(1).durability(8)
             );
 
     // Creates a creative tab with the id "examplemod:example_tab" for the example item, that is placed after the combat tab
@@ -152,6 +164,7 @@ public class ExampleMod {
             event.accept(SEEKING_MAGIC_WAND);
             event.accept(FLAME_MAGIC_WAND);
             event.accept(WIND_MAGIC_WAND);
+            event.accept(LIGHT_MAGIC_WAND);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ALCHEMY_TABLE_ITEM);
