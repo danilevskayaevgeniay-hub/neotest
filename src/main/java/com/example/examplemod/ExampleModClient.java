@@ -42,6 +42,10 @@ public class ExampleModClient {
                 ExampleMod.FLAME_PROJECTILE.get(),
                 ThrownItemRenderer::new
         );
+        event.registerEntityRenderer(
+                ExampleMod.WIND_PROJECTILE.get(),
+                ThrownItemRenderer::new
+        );
       }
     @SubscribeEvent
     static void registerScreens(
