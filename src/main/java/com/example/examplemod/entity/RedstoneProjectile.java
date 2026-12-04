@@ -114,7 +114,7 @@ public class RedstoneProjectile extends ThrowableItemProjectile {
                 // Он гарантированно выдаёт сигнал 15.
                 level().setBlock(
                         redstonePos,
-                        ModBlocks.REDSTONE_PULSE.defaultBlockState(),
+                        ExampleMod.REDSTONE_PULSE.get().defaultBlockState(),
                         Block.UPDATE_ALL
                 );
 
@@ -160,7 +160,7 @@ public class RedstoneProjectile extends ThrowableItemProjectile {
                         redstonePos != null
                         && level()
                         .getBlockState(redstonePos)
-                        .is(ModBlocks.REDSTONE_PULSE)
+                        .is(ExampleMod.REDSTONE_PULSE.get())
                 ) {
 
                     // Убираем временный блок.
