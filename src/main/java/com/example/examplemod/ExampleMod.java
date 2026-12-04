@@ -5,10 +5,13 @@ import com.example.examplemod.item.SeekingMagicWandItem;
 import com.example.examplemod.item.FlameMagicWandItem;
 import com.example.examplemod.item.WindMagicWandItem;
 import com.example.examplemod.item.LightMagicWandItem;
+import com.example.examplemod.item.RedstoneMagicWandItem;
 import com.example.examplemod.entity.FlameProjectile;
 import com.example.examplemod.entity.WindProjectile;
 import com.example.examplemod.entity.LightProjectile;
+import com.example.examplemod.entity.RedstoneProjectile;
 import com.example.examplemod.block.AlchemyTableBlock;
+import com.example.examplemod.block.RedstonePulseBlock;
 import com.example.examplemod.block.entity.ModBlockEntities;
 import com.example.examplemod.menu.ModMenuTypes;
 import org.slf4j.Logger;
@@ -55,6 +58,7 @@ public class ExampleMod {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MODID);
     // Create a Deferred Register to hold Items which will all be registered under the "examplemod" namespace
     public static final DeferredBlock<AlchemyTableBlock> ALCHEMY_TABLE = BLOCKS.registerBlock("alchemy_table", AlchemyTableBlock::new, BlockBehaviour.Properties.of().strength(2.5f, 6.0f).sound(SoundType.WOOD).noOcclusion());
+    public static final DeferredBlock<RedstonePulseBlock> REDSTONE_PULSE = BLOCKS.registerBlock("redstone_pulse", RedstonePulseBlock::new, BlockBehaviour.Properties.of().noCollission().noOcclusion());
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MODID);
     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "examplemod" namespace
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE,MODID);
@@ -83,6 +87,14 @@ public class ExampleMod {
                     .updateInterval(10)
                     .build("light_projectile")
     );
+     public static final DeferredHolder <EntityType<?>, EntityType<RedstoneProjectile>> REDSTONE_PROJECTILE = ENTITY_TYPES.register(
+            "redstone_projectile",
+            () -> EntityType.Builder.<RedstoneProjectile>of(RedstoneProjectile::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build("redstone_projectile")
+    );
 
 
     // Creates a new Block with the id "examplemod:example_block", combining the namespace and path
@@ -104,6 +116,8 @@ public class ExampleMod {
     public static final DeferredItem<WindMagicWandItem> WIND_MAGIC_WAND = ITEMS.registerItem("wind_magic_wand", WindMagicWandItem::new, new Item.Properties().stacksTo(1).durability(8)
             );
     public static final DeferredItem<LightMagicWandItem> LIGHT_MAGIC_WAND = ITEMS.registerItem("light_magic_wand", LightMagicWandItem::new, new Item.Properties().stacksTo(1).durability(8)
+            );
+    public static final DeferredItem<RedstoneMagicWandItem> REDSTONE_MAGIC_WAND = ITEMS.registerItem("redstone_magic_wand", RedstoneMagicWandItem::new, new Item.Properties().stacksTo(1).durability(8)
             );
 
     // Creates a creative tab with the id "examplemod:example_tab" for the example item, that is placed after the combat tab
@@ -165,6 +179,7 @@ public class ExampleMod {
             event.accept(FLAME_MAGIC_WAND);
             event.accept(WIND_MAGIC_WAND);
             event.accept(LIGHT_MAGIC_WAND);
+            event.accept(REDSTONE_MAGIC_WAND);
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(ALCHEMY_TABLE_ITEM);
