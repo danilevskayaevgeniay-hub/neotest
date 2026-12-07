@@ -154,14 +154,6 @@ public class ExampleMod {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public ExampleMod(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
-        private void registerAttributes(
-            EntityAttributeCreationEvent event
-        ) {
-            event.put(
-            CRYSTAL_SPIDER.get(),
-            Spider.createAttributes().build()
-            );
-        }
         modEventBus.addListener(this::commonSetup);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
@@ -187,6 +179,14 @@ public class ExampleMod {
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
     }
+    private void registerAttributes(
+            EntityAttributeCreationEvent event
+        ) {
+            event.put(
+            CRYSTAL_SPIDER.get(),
+            Spider.createAttributes().build()
+            );
+        }
 
     private void commonSetup(FMLCommonSetupEvent event) {
         // Some common setup code
