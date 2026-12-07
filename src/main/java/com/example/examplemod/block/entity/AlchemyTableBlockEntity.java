@@ -126,7 +126,7 @@ public class AlchemyTableBlockEntity
     ) {
 
         super(
-                ExampleMod.ALCHEMY_TABLE_BLOCK_ENTITY.get(),
+                ModBlockEntities.ALCHEMY_TABLE_BLOCK_ENTITY.get(),
                 pos,
                 state
         );
