@@ -141,7 +141,7 @@ public class AlchemyTableBlockEntity
     public Component getDisplayName() {
 
         return Component.translatable(
-                "container.examplemod.examplemod"
+                "container.examplemod.alchemy_table"
         );
     }
 
