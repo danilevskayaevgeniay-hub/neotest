@@ -9,6 +9,7 @@
   "item.examplemod.light_magic_wand": "Волшебная палочка: Заряд света",
   "item.examplemod.wind_magic_wand": "Волшебная палочка: Заряд ветра",
   "item.examplemod.redstone_magic_wand": "Волшебная палочка: Заряд редстоуна",
+  "item.examplemod.double_potion": "Двойное зелье",
 
   "examplemod.configuration.title": "Example Mod Configs",
   "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
