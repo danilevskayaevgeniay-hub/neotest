@@ -20,7 +20,7 @@ public class CrystalSpiderModel extends SpiderModel<CrystalSpider> {
 	// This layer location should be baked with EntityRendererProvider.Context in the entity renderer and passed into this model's constructor
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(
                         ExampleMod.MODID,
-                        "crystal_spider", "main");
+                        "crystal_spider"), "main");
 
 	public CrystalSpiderModel(ModelPart root) {
 		super(root);
