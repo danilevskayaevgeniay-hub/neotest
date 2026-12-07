@@ -9,6 +9,7 @@
   "item.examplemod.light_magic_wand": "Magic wand: Light charge",
   "item.examplemod.wind_magic_wand": "Magic wand: Wind charge",
   "item.examplemod.redstone_magic_wand": "Magic wand: Redstone charge",
+  "item.examplemod.double_potion": "Double potion",
 
   "examplemod.configuration.title": "Example Mod Configs",
   "examplemod.configuration.section.examplemod.common.toml": "Example Mod Configs",
