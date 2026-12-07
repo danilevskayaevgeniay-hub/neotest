@@ -10,6 +10,7 @@ import com.example.examplemod.entity.FlameProjectile;
 import com.example.examplemod.entity.WindProjectile;
 import com.example.examplemod.entity.LightProjectile;
 import com.example.examplemod.entity.RedstoneProjectile;
+import com.example.examplemod.entity.CrystalSpider;
 import com.example.examplemod.block.AlchemyTableBlock;
 import com.example.examplemod.block.RedstonePulseBlock;
 import com.example.examplemod.block.entity.ModBlockEntities;
@@ -32,6 +33,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.entity.monster.Spider;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -46,6 +48,7 @@ import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(ExampleMod.MODID)
@@ -87,7 +90,7 @@ public class ExampleMod {
                     .updateInterval(10)
                     .build("light_projectile")
     );
-     public static final DeferredHolder <EntityType<?>, EntityType<RedstoneProjectile>> REDSTONE_PROJECTILE = ENTITY_TYPES.register(
+    public static final DeferredHolder <EntityType<?>, EntityType<RedstoneProjectile>> REDSTONE_PROJECTILE = ENTITY_TYPES.register(
             "redstone_projectile",
             () -> EntityType.Builder.<RedstoneProjectile>of(RedstoneProjectile::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F)
@@ -95,6 +98,24 @@ public class ExampleMod {
                     .updateInterval(10)
                     .build("redstone_projectile")
     );
+    public static final DeferredHolder<
+        EntityType<?>,
+        EntityType<CrystalSpider>
+        > CRYSTAL_SPIDER =
+        ENTITY_TYPES.register(
+                "crystal_spider",
+                () -> EntityType.Builder
+                        .<CrystalSpider>of(
+                                CrystalSpider::new,
+                                MobCategory.MONSTER
+                        )
+                        .sized(
+                                1.4F,
+                                0.9F
+                        )
+                        .clientTrackingRange(4)
+                        .build("crystal_spider")
+        );
 
 
     // Creates a new Block with the id "examplemod:example_block", combining the namespace and path
@@ -133,6 +154,14 @@ public class ExampleMod {
     // FML will recognize some parameter types like IEventBus or ModContainer and pass them in automatically.
     public ExampleMod(IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
+        private void registerAttributes(
+            EntityAttributeCreationEvent event
+        ) {
+            event.put(
+            CRYSTAL_SPIDER.get(),
+            Spider.createAttributes().build()
+            );
+        }
         modEventBus.addListener(this::commonSetup);
 
         // Register the Deferred Register to the mod event bus so blocks get registered
@@ -144,6 +173,8 @@ public class ExampleMod {
         //CREATIVE_MODE_TABS.register(modEventBus);
         ModBlockEntities.BLOCK_ENTITY_TYPES.register(modEventBus);
         ModMenuTypes.MENU_TYPES.register(modEventBus);
+
+        modEventBus.addListener(this::registerAttributes);
 
         // Register ourselves for server and other game events we are interested in.
         // Note that this is necessary if and only if we want *this* class (ExampleMod) to respond directly to events.
