@@ -3,6 +3,7 @@ package com.example.examplemod;
 import com.example.examplemod.menu.ModMenuTypes;
 import com.example.examplemod.client.screen.AlchemyTableScreen;
 import com.example.examplemod.client.model.CrystalSpiderModel;
+import com.example.examplemod.client.model.CrystalSpiderRenderer;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -61,7 +62,7 @@ public class ExampleModClient {
         );
       }
     @SubscribeEvent
-    static void registerLayerDefenitions(
+    static void registerLayerDefinitions(
         EntityRenderersEvent.RegisterLayerDefinitions event
     ) {
         event.registerLayerDefinition(
