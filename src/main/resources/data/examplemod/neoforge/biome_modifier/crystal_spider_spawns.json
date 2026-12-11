@@ -1,6 +1,6 @@
 {
 "type": "neoforge:add_spawns",
-"biomes": "[#c](tg://search_hashtag?hashtag=c):is_overworld",
+"biomes": "#c:is_overworld",
 "spawners": [
 {
 "type": "examplemod:crystal_spider",
