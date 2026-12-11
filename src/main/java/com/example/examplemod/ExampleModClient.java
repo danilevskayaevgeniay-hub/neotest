@@ -2,6 +2,7 @@ package com.example.examplemod;
 
 import com.example.examplemod.menu.ModMenuTypes;
 import com.example.examplemod.client.screen.AlchemyTableScreen;
+import com.example.examplemod.client.model.CrystalSpiderModel;
 
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -54,7 +55,21 @@ public class ExampleModClient {
                 ExampleMod.REDSTONE_PROJECTILE.get(),
                 ThrownItemRenderer::new
         );
+        event.registerEntityRenderer(
+                ExampleMod.CRYSTAL_SPIDER.get(),
+                CrystalSpiderRenderer::new
+        );
       }
+    @SubscribeEvent
+    static void registerLayerDefenitions(
+        EntityRenderersEvent.RegisterLayerDefinitions event
+    ) {
+        event.registerLayerDefinition(
+        CrystalSpiderModel.LAYER_LOCATION,
+        CrystalSpiderModel::createBodyLayer
+        );
+      }
+    
     @SubscribeEvent
     static void registerScreens(
         RegisterMenuScreensEvent event
